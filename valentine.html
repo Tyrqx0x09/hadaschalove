@@ -1,0 +1,771 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>A Special Question for Hadascha 💕</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Cormorant+Garamond:ital,wght@0,300;0,500;1,300&family=Great+Vibes&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --deep-rose: #8B2942;
+      --soft-pink: #F4C2C2;
+      --blush: #FFE4E6;
+      --cream: #FFF8F0;
+      --gold: #D4A574;
+      --burgundy: #722F37;
+    }
+
+    body {
+      min-height: 100vh;
+      background: linear-gradient(135deg, var(--burgundy) 0%, var(--deep-rose) 50%, #A85267 100%);
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      overflow: hidden;
+      position: relative;
+    }
+
+    /* Floating hearts background */
+    .hearts-container {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    .floating-heart {
+      position: absolute;
+      opacity: 0.15;
+      animation: floatUp linear infinite;
+      color: var(--soft-pink);
+    }
+
+    @keyframes floatUp {
+      0% {
+        transform: translateY(100vh) rotate(0deg) scale(1);
+        opacity: 0;
+      }
+      10% {
+        opacity: 0.15;
+      }
+      90% {
+        opacity: 0.15;
+      }
+      100% {
+        transform: translateY(-100px) rotate(360deg) scale(0.8);
+        opacity: 0;
+      }
+    }
+
+    /* Sparkle effect */
+    .sparkle {
+      position: absolute;
+      width: 4px;
+      height: 4px;
+      background: var(--gold);
+      border-radius: 50%;
+      animation: sparkle 2s ease-in-out infinite;
+      box-shadow: 0 0 6px var(--gold), 0 0 12px var(--gold);
+    }
+
+    @keyframes sparkle {
+      0%, 100% { opacity: 0; transform: scale(0); }
+      50% { opacity: 1; transform: scale(1); }
+    }
+
+    /* Main content */
+    .main-content {
+      position: relative;
+      z-index: 10;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      padding: 2rem;
+      text-align: center;
+    }
+
+    .envelope {
+      background: linear-gradient(180deg, var(--cream) 0%, #FFF5EE 100%);
+      padding: 3rem 4rem;
+      border-radius: 8px;
+      box-shadow: 
+        0 25px 80px rgba(0,0,0,0.4),
+        0 10px 30px rgba(0,0,0,0.2),
+        inset 0 1px 0 rgba(255,255,255,0.8);
+      max-width: 600px;
+      position: relative;
+      animation: envelopeEntrance 1.2s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+      opacity: 0;
+      transform: translateY(60px) scale(0.9);
+    }
+
+    @keyframes envelopeEntrance {
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .envelope::before {
+      content: '';
+      position: absolute;
+      top: -2px;
+      left: -2px;
+      right: -2px;
+      bottom: -2px;
+      background: linear-gradient(135deg, var(--gold), var(--soft-pink), var(--gold));
+      border-radius: 10px;
+      z-index: -1;
+      opacity: 0.6;
+    }
+
+    /* Decorative corner flourishes */
+    .flourish {
+      position: absolute;
+      width: 60px;
+      height: 60px;
+      opacity: 0.3;
+    }
+
+    .flourish-tl { top: 10px; left: 10px; }
+    .flourish-tr { top: 10px; right: 10px; transform: scaleX(-1); }
+    .flourish-bl { bottom: 10px; left: 10px; transform: scaleY(-1); }
+    .flourish-br { bottom: 10px; right: 10px; transform: scale(-1); }
+
+    .flourish svg {
+      width: 100%;
+      height: 100%;
+      fill: var(--deep-rose);
+    }
+
+    .greeting {
+      font-family: 'Great Vibes', cursive;
+      font-size: 1.8rem;
+      color: var(--gold);
+      margin-bottom: 0.5rem;
+      animation: fadeInUp 0.8s ease 0.3s backwards;
+    }
+
+    .name {
+      font-family: 'Great Vibes', cursive;
+      font-size: 4rem;
+      color: var(--deep-rose);
+      margin-bottom: 1rem;
+      text-shadow: 2px 2px 4px rgba(139, 41, 66, 0.1);
+      animation: fadeInUp 0.8s ease 0.5s backwards;
+      line-height: 1.2;
+    }
+
+    .question {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem;
+      font-weight: 400;
+      color: var(--burgundy);
+      margin-bottom: 2.5rem;
+      line-height: 1.4;
+      animation: fadeInUp 0.8s ease 0.7s backwards;
+    }
+
+    .heart-divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 1rem;
+      margin: 1.5rem 0;
+      animation: fadeInUp 0.8s ease 0.6s backwards;
+    }
+
+    .heart-divider::before,
+    .heart-divider::after {
+      content: '';
+      width: 80px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    }
+
+    .heart-icon {
+      color: var(--deep-rose);
+      font-size: 1.2rem;
+      animation: heartbeat 1.5s ease-in-out infinite;
+    }
+
+    @keyframes heartbeat {
+      0%, 100% { transform: scale(1); }
+      25% { transform: scale(1.1); }
+      35% { transform: scale(1); }
+      45% { transform: scale(1.15); }
+      55% { transform: scale(1); }
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .buttons-container {
+      display: flex;
+      gap: 3rem;
+      justify-content: center;
+      align-items: center;
+      animation: fadeInUp 0.8s ease 0.9s backwards;
+      min-height: 80px;
+      position: relative;
+    }
+
+    .btn {
+      padding: 1rem 3rem;
+      font-family: 'Playfair Display', serif;
+      font-size: 1.3rem;
+      border: none;
+      border-radius: 50px;
+      cursor: pointer;
+      transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .btn-yes {
+      background: linear-gradient(135deg, var(--deep-rose), var(--burgundy));
+      color: var(--cream);
+      box-shadow: 
+        0 8px 25px rgba(139, 41, 66, 0.4),
+        0 4px 10px rgba(139, 41, 66, 0.2);
+      height: 56px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .btn-yes::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+      transition: left 0.5s;
+    }
+
+    .btn-yes:hover {
+      transform: scale(1.08);
+      box-shadow: 
+        0 12px 35px rgba(139, 41, 66, 0.5),
+        0 6px 15px rgba(139, 41, 66, 0.3);
+    }
+
+    .btn-yes:hover::before {
+      left: 100%;
+    }
+
+    .btn-no {
+      background: var(--blush);
+      color: var(--burgundy);
+      padding: 1rem 3rem;
+      font-size: 1.3rem;
+      opacity: 0;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+      position: fixed;
+      transition: left 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), top 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.3s ease, color 0.3s ease;
+      z-index: 50;
+      height: 56px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .btn-no.visible {
+      animation: fadeInUp 0.8s ease forwards;
+    }
+
+    .btn-no.visible:hover {
+      opacity: 1;
+    }
+
+    .btn-no.converted {
+      background: linear-gradient(135deg, var(--deep-rose), var(--burgundy));
+      color: var(--cream);
+      box-shadow: 
+        0 8px 25px rgba(139, 41, 66, 0.4),
+        0 4px 10px rgba(139, 41, 66, 0.2);
+      opacity: 1 !important;
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      10%, 30%, 50%, 70%, 90% { transform: translateX(-5px); }
+      20%, 40%, 60%, 80% { transform: translateX(5px); }
+    }
+
+    .btn-placeholder {
+      background: var(--blush);
+      color: var(--burgundy);
+      padding: 1rem 3rem;
+      font-size: 1.3rem;
+      font-family: 'Playfair Display', serif;
+      border: none;
+      border-radius: 50px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+      visibility: hidden;
+      cursor: default;
+      height: 56px;
+    }
+
+    /* Success state */
+    .success-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(114, 47, 55, 0.95);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      z-index: 100;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.5s ease;
+    }
+
+    .success-overlay.active {
+      opacity: 1;
+      pointer-events: all;
+    }
+
+    .success-message {
+      font-family: 'Great Vibes', cursive;
+      font-size: 5rem;
+      color: var(--cream);
+      text-shadow: 0 4px 20px rgba(0,0,0,0.3);
+      animation: successPulse 0.8s ease;
+    }
+
+    .success-subtitle {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.8rem;
+      color: var(--soft-pink);
+      margin-top: 1rem;
+      font-style: italic;
+    }
+
+    @keyframes successPulse {
+      0% { transform: scale(0.5); opacity: 0; }
+      50% { transform: scale(1.1); }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    /* Celebration hearts */
+    .celebration-heart {
+      position: fixed;
+      font-size: 2rem;
+      animation: celebrationFloat 3s ease-out forwards;
+      pointer-events: none;
+      z-index: 101;
+    }
+
+    @keyframes celebrationFloat {
+      0% {
+        transform: translateY(0) rotate(0deg) scale(1);
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(-100vh) rotate(720deg) scale(0);
+        opacity: 0;
+      }
+    }
+
+    /* Rose petals */
+    .petal {
+      position: fixed;
+      width: 20px;
+      height: 20px;
+      background: linear-gradient(135deg, var(--soft-pink), var(--deep-rose));
+      border-radius: 50% 0 50% 50%;
+      transform: rotate(45deg);
+      animation: petalFall linear forwards;
+      pointer-events: none;
+      z-index: 99;
+      opacity: 0.8;
+    }
+
+    @keyframes petalFall {
+      0% {
+        transform: translateY(-20px) rotate(0deg);
+        opacity: 0.9;
+      }
+      100% {
+        transform: translateY(100vh) rotate(720deg);
+        opacity: 0;
+      }
+    }
+
+    /* Responsive */
+    @media (max-width: 600px) {
+      .envelope {
+        padding: 2rem 1.5rem;
+        margin: 1rem;
+      }
+
+      .name {
+        font-size: 3rem;
+      }
+
+      .question {
+        font-size: 1.5rem;
+      }
+
+      .buttons-container {
+        gap: 1.5rem;
+      }
+
+      .btn-yes {
+        padding: 0.8rem 2rem;
+        font-size: 1.1rem;
+        height: 48px;
+      }
+      
+      .btn-no {
+        padding: 0.8rem 2rem;
+        font-size: 1.1rem;
+        height: 48px;
+      }
+      
+      .btn-placeholder {
+        padding: 0.8rem 2rem;
+        font-size: 1.1rem;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        height: 48px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="hearts-container" id="heartsContainer"></div>
+
+  <div class="main-content">
+    <div class="envelope">
+      <!-- Corner flourishes -->
+      <div class="flourish flourish-tl">
+        <svg viewBox="0 0 100 100">
+          <path d="M10,90 Q10,10 90,10 Q50,10 50,50 Q50,10 10,10 Q10,50 50,50 Q10,50 10,90"/>
+        </svg>
+      </div>
+      <div class="flourish flourish-tr">
+        <svg viewBox="0 0 100 100">
+          <path d="M10,90 Q10,10 90,10 Q50,10 50,50 Q50,10 10,10 Q10,50 50,50 Q10,50 10,90"/>
+        </svg>
+      </div>
+      <div class="flourish flourish-bl">
+        <svg viewBox="0 0 100 100">
+          <path d="M10,90 Q10,10 90,10 Q50,10 50,50 Q50,10 10,10 Q10,50 50,50 Q10,50 10,90"/>
+        </svg>
+      </div>
+      <div class="flourish flourish-br">
+        <svg viewBox="0 0 100 100">
+          <path d="M10,90 Q10,10 90,10 Q50,10 50,50 Q50,10 10,10 Q10,50 50,50 Q10,50 10,90"/>
+        </svg>
+      </div>
+
+      <p class="greeting">My Dearest</p>
+      <h1 class="name">Hadascha</h1>
+      
+      <div class="heart-divider">
+        <span class="heart-icon">♥</span>
+      </div>
+
+      <p class="question">Will You Be My Valentine?</p>
+
+      <div class="buttons-container" id="buttonsContainer">
+        <button class="btn btn-yes" id="yesBtn">Yes! 💕</button>
+        <button class="btn-placeholder" id="noPlaceholder">No</button>
+      </div>
+    </div>
+    
+    <button class="btn btn-no" id="noBtn">No</button>
+  </div>
+
+  <div class="success-overlay" id="successOverlay">
+    <div class="success-message">I Love You! 💕</div>
+    <div class="success-subtitle">Happy Valentine's Day, my love</div>
+  </div>
+
+  <script>
+    // Create floating hearts background
+    function createFloatingHearts() {
+      const container = document.getElementById('heartsContainer');
+      const hearts = ['♥', '♡', '❤', '💕', '💗'];
+      
+      for (let i = 0; i < 20; i++) {
+        setTimeout(() => {
+          const heart = document.createElement('div');
+          heart.className = 'floating-heart';
+          heart.textContent = hearts[Math.floor(Math.random() * hearts.length)];
+          heart.style.left = Math.random() * 100 + '%';
+          heart.style.fontSize = (Math.random() * 30 + 20) + 'px';
+          heart.style.animationDuration = (Math.random() * 10 + 15) + 's';
+          heart.style.animationDelay = (Math.random() * 5) + 's';
+          container.appendChild(heart);
+        }, i * 200);
+      }
+    }
+
+    // Create sparkles
+    function createSparkles() {
+      const container = document.getElementById('heartsContainer');
+      
+      for (let i = 0; i < 30; i++) {
+        const sparkle = document.createElement('div');
+        sparkle.className = 'sparkle';
+        sparkle.style.left = Math.random() * 100 + '%';
+        sparkle.style.top = Math.random() * 100 + '%';
+        sparkle.style.animationDelay = (Math.random() * 3) + 's';
+        container.appendChild(sparkle);
+      }
+    }
+
+    // Detect mobile
+    const isMobile = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent) || ('ontouchstart' in window);
+
+    // Escaping No button logic
+    const noBtn = document.getElementById('noBtn');
+    const noPlaceholder = document.getElementById('noPlaceholder');
+    const yesBtn = document.getElementById('yesBtn');
+    const envelope = document.querySelector('.envelope');
+    
+    let escapeDistance = 120;
+    let hasFinished = false;
+    let isLocked = false; // When clicked, button locks in place
+    
+    // Click responses - cycles through these
+    const clickResponses = [
+      { text: "Are you sure? 🥺", style: "normal" },
+      { text: "Really?? 😢", style: "normal" },
+      { text: "Think again... 💔", style: "normal" },
+      { text: "Please? 🥹", style: "normal" },
+      { text: "Pretty please? 💕", style: "normal" },
+      { text: "Okay fine... Yes! 💕", style: "converted" }
+    ];
+    let clickCount = 0;
+    
+    // Position No button next to Yes button
+    function positionNoButton() {
+      const yesRect = yesBtn.getBoundingClientRect();
+      const gap = 48; // 3rem gap
+      
+      // Both buttons are same height (56px), so just align tops
+      noBtn.style.left = (yesRect.right + gap) + 'px';
+      noBtn.style.top = yesRect.top + 'px';
+    }
+    
+    // Initial positioning - wait for buttons container animation to complete
+    // buttons-container has: animation: fadeInUp 0.8s ease 0.9s backwards;
+    // So total time = 0.9s delay + 0.8s duration = 1.7s
+    function initializeButton() {
+      positionNoButton();
+      noBtn.classList.add('visible');
+    }
+    
+    // Position after animations complete - handle various load states
+    function startInitialization() {
+      setTimeout(initializeButton, 1700);
+    }
+    
+    if (document.readyState === 'complete') {
+      startInitialization();
+    } else {
+      window.addEventListener('load', startInitialization);
+      // Fallback in case load event doesn't fire
+      document.addEventListener('DOMContentLoaded', () => {
+        setTimeout(initializeButton, 2000);
+      });
+    }
+    
+    window.addEventListener('resize', () => {
+      if (!isLocked) positionNoButton();
+    });
+    
+    function getDistance(x1, y1, x2, y2) {
+      return Math.sqrt(Math.pow(x2 - x1, 2) + Math.pow(y2 - y1, 2));
+    }
+
+    function escapeButton(e) {
+      if (hasFinished || isLocked) return;
+      
+      const rect = noBtn.getBoundingClientRect();
+      const btnCenterX = rect.left + rect.width / 2;
+      const btnCenterY = rect.top + rect.height / 2;
+      
+      const mouseX = e.clientX;
+      const mouseY = e.clientY;
+      
+      const distance = getDistance(mouseX, mouseY, btnCenterX, btnCenterY);
+      
+      if (distance < escapeDistance) {
+        // Calculate escape direction (away from mouse)
+        const angle = Math.atan2(btnCenterY - mouseY, btnCenterX - mouseX);
+        
+        // Get viewport bounds for constraining movement
+        const padding = 20;
+        const viewportWidth = window.innerWidth;
+        const viewportHeight = window.innerHeight;
+        
+        // Calculate new position - move further away
+        let moveDistance = 150 + Math.random() * 100;
+        let newX = btnCenterX + Math.cos(angle) * moveDistance;
+        let newY = btnCenterY + Math.sin(angle) * moveDistance;
+        
+        // Constrain to viewport bounds
+        const halfBtnWidth = rect.width / 2;
+        const halfBtnHeight = rect.height / 2;
+        
+        newX = Math.max(halfBtnWidth + padding, 
+               Math.min(newX, viewportWidth - halfBtnWidth - padding));
+        newY = Math.max(halfBtnHeight + padding, 
+               Math.min(newY, viewportHeight - halfBtnHeight - padding));
+        
+        // Set position (position: fixed uses viewport coords)
+        noBtn.style.left = (newX - halfBtnWidth) + 'px';
+        noBtn.style.top = (newY - halfBtnHeight) + 'px';
+      }
+    }
+
+    // Desktop: button escapes from mouse
+    if (!isMobile) {
+      document.addEventListener('mousemove', escapeButton);
+    }
+    
+    // Handle No button click - works on both mobile and desktop
+    noBtn.addEventListener('click', (e) => {
+      if (hasFinished) {
+        // If already converted to Yes, trigger celebration on click
+        triggerCelebration();
+        return;
+      }
+      
+      e.preventDefault();
+      
+      // On first click, lock the button and recenter it
+      if (!isLocked) {
+        isLocked = true;
+        positionNoButton(); // Recenter to original position
+      }
+      
+      const response = clickResponses[clickCount];
+      noBtn.textContent = response.text;
+      
+      // Add shake animation
+      noBtn.style.animation = 'none';
+      noBtn.offsetHeight; // Trigger reflow
+      noBtn.style.animation = 'shake 0.5s ease';
+      
+      if (response.style === "converted") {
+        noBtn.classList.add('converted');
+        hasFinished = true;
+        // Don't auto-trigger - wait for user to click the now-Yes button
+      }
+      
+      clickCount++;
+      
+      // Also make Yes button grow slightly each time
+      const currentScale = parseFloat(yesBtn.dataset.scale || 1);
+      const newScale = currentScale + 0.08;
+      yesBtn.dataset.scale = newScale;
+      yesBtn.style.transform = `scale(${newScale})`;
+    });
+
+    // Yes button celebration
+    const successOverlay = document.getElementById('successOverlay');
+
+    function createCelebrationHeart(x, y) {
+      const heart = document.createElement('div');
+      heart.className = 'celebration-heart';
+      heart.textContent = ['💕', '💗', '💖', '❤️', '💘', '💝'][Math.floor(Math.random() * 6)];
+      heart.style.left = x + 'px';
+      heart.style.top = y + 'px';
+      heart.style.fontSize = (Math.random() * 30 + 20) + 'px';
+      heart.style.animationDuration = (Math.random() * 2 + 2) + 's';
+      document.body.appendChild(heart);
+      
+      setTimeout(() => heart.remove(), 3000);
+    }
+
+    function createPetal() {
+      const petal = document.createElement('div');
+      petal.className = 'petal';
+      petal.style.left = Math.random() * 100 + '%';
+      petal.style.animationDuration = (Math.random() * 3 + 4) + 's';
+      petal.style.width = (Math.random() * 15 + 10) + 'px';
+      petal.style.height = (Math.random() * 15 + 10) + 'px';
+      document.body.appendChild(petal);
+      
+      setTimeout(() => petal.remove(), 7000);
+    }
+    
+    function triggerCelebration() {
+      if (successOverlay.classList.contains('active')) return;
+      
+      // Show success overlay
+      successOverlay.classList.add('active');
+      
+      // Create celebration hearts explosion
+      for (let i = 0; i < 50; i++) {
+        setTimeout(() => {
+          createCelebrationHeart(
+            Math.random() * window.innerWidth,
+            window.innerHeight + 50
+          );
+        }, i * 50);
+      }
+      
+      // Create rose petals
+      for (let i = 0; i < 100; i++) {
+        setTimeout(() => {
+          createPetal();
+        }, i * 100);
+      }
+    }
+
+    yesBtn.addEventListener('click', triggerCelebration);
+
+    // Initialize
+    createFloatingHearts();
+    createSparkles();
+
+    // Continuously add floating hearts
+    setInterval(() => {
+      const container = document.getElementById('heartsContainer');
+      const hearts = ['♥', '♡', '❤'];
+      const heart = document.createElement('div');
+      heart.className = 'floating-heart';
+      heart.textContent = hearts[Math.floor(Math.random() * hearts.length)];
+      heart.style.left = Math.random() * 100 + '%';
+      heart.style.fontSize = (Math.random() * 30 + 20) + 'px';
+      heart.style.animationDuration = (Math.random() * 10 + 15) + 's';
+      container.appendChild(heart);
+      
+      // Remove old hearts to prevent memory issues
+      setTimeout(() => heart.remove(), 25000);
+    }, 2000);
+  </script>
+</body>
+</html>
